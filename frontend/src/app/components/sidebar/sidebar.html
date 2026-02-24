@@ -1,0 +1,28 @@
+<div class="sidebar" [class.collapsed]="isCollapsed">
+  <div class="sidebar-header">
+    <div class="logo-section" *ngIf="!isCollapsed">
+      <span class="logo-icon">🚀</span>
+      <h2 class="logo-text">AI CRM</h2>
+    </div>
+    <button class="toggle-btn" (click)="toggleSidebar()">
+      {{ isCollapsed ? '→' : '←' }}
+    </button>
+  </div>
+
+  <nav class="nav-links">
+    <a *ngFor="let item of navItems" 
+       [routerLink]="item.path" 
+       routerLinkActive="active" 
+       class="nav-item">
+      <span class="icon">{{ item.icon }}</span>
+      <span class="label" *ngIf="!isCollapsed">{{ item.label }}</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <button class="logout-btn" (click)="onLogout()">
+      <span class="icon">🚪</span>
+      <span class="label" *ngIf="!isCollapsed">Logout</span>
+    </button>
+  </div>
+</div>

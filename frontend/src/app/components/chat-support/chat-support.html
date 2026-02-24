@@ -1,0 +1,8 @@
+<div class="support-wrapper">
+  <button class="fab" (click)="toggle()">🤖</button>
+  <div class="chat-box" *ngIf="isOpen">
+    <div class="box-header">CRM Assistant</div>
+    <div class="box-body"><p>How can I help you today?</p></div>
+    <div class="box-footer"><input [(ngModel)]="query" placeholder="Ask anything..."></div>
+  </div>
+</div>

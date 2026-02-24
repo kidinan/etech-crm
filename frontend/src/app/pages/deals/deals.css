@@ -1,0 +1,9 @@
+.kanban-board { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 20px; }
+.stage-column { min-width: 280px; background: #f1f5f9; border-radius: 12px; padding: 12px; }
+.stage-header { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 16px; color: #475569; padding: 0 4px; }
+.count { background: #cbd5e1; padding: 2px 8px; border-radius: 10px; font-size: 12px; }
+.deal-card { background: white; padding: 16px; border-radius: 8px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+.deal-card h4 { margin: 0 0 8px 0; font-size: 15px; }
+.value { color: #4f46e5; font-weight: 700; margin-bottom: 12px; }
+.probability-bar { height: 6px; background: #e2e8f0; border-radius: 3px; margin-bottom: 4px; overflow: hidden; }
+.fill { height: 100%; background: #8b5cf6; }

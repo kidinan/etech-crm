@@ -1,0 +1,10 @@
+<div class="app-layout">
+  
+  <app-sidebar *ngIf="isAuthenticated()"></app-sidebar>
+
+  <main class="content-view">
+    <router-outlet></router-outlet>
+  </main>
+
+  <app-chat-support></app-chat-support>
+</div>

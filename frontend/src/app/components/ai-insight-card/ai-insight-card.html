@@ -1,0 +1,8 @@
+<div class="insight-card" [class]="insight.priority">
+  <div class="header">
+    <span class="ai-pill">AI INSIGHT</span>
+    <small>{{insight.generatedAt | date:'shortTime'}}</small>
+  </div>
+  <h4>{{insight.title}}</h4>
+  <p>{{insight.analysis}}</p>
+</div>

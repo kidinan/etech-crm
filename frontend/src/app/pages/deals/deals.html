@@ -1,0 +1,23 @@
+<div class="pipeline-container">
+  <h1>Sales Pipeline</h1>
+  
+  <div class="kanban-board">
+    <div class="stage-column" *ngFor="let stage of stages">
+      <div class="stage-header">
+        <span>{{stage}}</span>
+        <span class="count">{{getDealsByStage(stage).length}}</span>
+      </div>
+      
+      <div class="deal-list">
+        <div class="deal-card" *ngFor="let deal of getDealsByStage(stage)">
+          <h4>{{deal.dealName}}</h4>
+          <p class="value">${{deal.value | number}}</p>
+          <div class="probability-bar">
+            <div class="fill" [style.width]="deal.probability + '%'"></div>
+          </div>
+          <small>{{deal.probability}}% Probability</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

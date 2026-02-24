@@ -1,0 +1,19 @@
+<div class="sales-hub">
+  <aside class="sidebar-list">
+    <div *ngFor="let c of contacts" class="item" (click)="selectContact(c)" [class.active]="selectedContact?.id === c.id">
+      {{c.fullName}}
+    </div>
+  </aside>
+
+  <section class="chat-main" *ngIf="selectedContact">
+    <div class="history">
+      <div *ngFor="let m of history" [class]="'bubble ' + m.type">
+        {{m.messages || m.reply}}
+      </div>
+    </div>
+    <div class="input-bar">
+      <input [(ngModel)]="userInput" placeholder="Type to chat...">
+      <button (click)="sendMessage()" class="ai-gradient-btn">Send</button>
+    </div>
+  </section>
+</div>

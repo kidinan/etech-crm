@@ -1,0 +1,23 @@
+/* 1. Force the side-by-side layout */
+.app-layout {
+  display: flex !important;
+  flex-direction: row !important;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* 2. Fix the content area so it doesn't drop to the bottom */
+.content-view {
+  flex-grow: 1;          /* Takes up the rest of the screen */
+  height: 100vh;
+  overflow-y: auto;      /* Allows pages to scroll */
+  position: relative;
+  background-color: var(--navy-dark); /* Match your theme */
+}
+
+/* 3. Ensure your sidebar doesn't shrink or wrap */
+app-sidebar {
+  flex-shrink: 0;
+  display: block; /* Ensures the component occupies space */
+}

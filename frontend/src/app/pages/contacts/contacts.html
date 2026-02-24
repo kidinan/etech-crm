@@ -1,0 +1,55 @@
+<div class="page-container">
+  <div class="header-actions">
+    <h1>Contacts</h1>
+    <button class="btn-primary" (click)="showModal = true">+ Add Contact</button>
+  </div>
+
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Company</th>
+          <th>AI Lead Score</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of contacts">
+          <td><strong>{{c.fullName}}</strong></td>
+          <td>{{c.email}}</td>
+          <td>{{c.companyName}}</td>
+          <td>
+            <div class="score-pill" [style.background-color]="(c.aiScore || 0) > 70 ? '#22c55e' : '#eab308'">
+              {{c.aiScore || 0}}%
+            </div>
+          </td>
+          <td><span class="ai-pill">Active</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="modal-overlay" *ngIf="showModal">
+    <div class="modal-content">
+      <h2>Add New Contact</h2>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input [(ngModel)]="newContact.fullName" placeholder="John Doe">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input [(ngModel)]="newContact.email" placeholder="john@example.com">
+      </div>
+      <div class="form-group">
+        <label>Company</label>
+        <input [(ngModel)]="newContact.companyName" placeholder="Acme Corp">
+      </div>
+      <div class="modal-footer">
+        <button (click)="showModal = false">Cancel</button>
+        <button class="btn-primary" (click)="saveContact()">Save Contact</button>
+      </div>
+    </div>
+  </div>
+</div>

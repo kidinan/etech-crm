@@ -1,0 +1,15 @@
+<div class="dashboard-page">
+  <header>
+    <h1>Welcome back, Sales Team</h1>
+  </header>
+
+  <div class="insight-row">
+    <app-ai-insight-card *ngFor="let item of insights" [insight]="item"></app-ai-insight-card>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card"><h3>$542k</h3><p>Pipeline Value</p></div>
+    <div class="stat-card"><h3>12</h3><p>New Leads</p></div>
+    <div class="stat-card"><h3>84%</h3><p>AI Accuracy</p></div>
+  </div>
+</div>
